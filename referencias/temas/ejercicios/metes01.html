@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!-- Juego de caracteres de casi todos los idiomas humanos (incluidos ñ, tildes ...) -->
+        <meta charset="utf-8" />
+        <!-- Escala inicial y renderizado _responsive_ por el ancho del dispositivo -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Compatibilidad con Microsoft Explorer -->
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <!-- Indéxame NO y sígueme NO -->
+        <meta name="robots" content="noIndex, noFollow" />
+        <!-- Breve descripción del sitio que se verá en los resultados de búsqueda -->
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1303, Elaboración de hojas de estilos" />
+        <!-- Ruta al favicon -->
+        <!-- Utilícese una hoja de estilos Normalize -->
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+
+        <link rel="stylesheet" href="https://ianlunn.github.io/Hover/css/hover.css" />
+
+        <!-- Ruta a las hojas de estilos -->
+        <link rel="stylesheet" href="../../../assets/css/images.css" />
+        <link rel="stylesheet" href="../../../assets/css/tipografia.css" />
+        <link rel="stylesheet" href="../../../assets/css/menu.css" />
+        <!-- <link rel="stylesheet" href="../../../assets/css/carrousel.css" /> -->
+        <link rel="stylesheet" href="../../../assets/css/variables.css" />
+        <link rel="stylesheet" href="../../../assets/css/fonts.css" />
+        <link rel="stylesheet" href="../../../assets/css/queries.css" />
+        <link rel="stylesheet" href="../../../assets/css/transforms.css" />
+        <link rel="stylesheet" href="../../../assets/css/visibility.css" />
+        <link rel="stylesheet" href="../../../assets/css/footer.css" />
+        <link rel="stylesheet" href="../../../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../../assets/css/formularios.css" />
+        <link rel="stylesheet" href="../../../assets/css/ejerciciocal.css" />
+        <!-- <link rel="stylesheet" href="../../../assets/css/hover-2.css" /> -->
+        <!-- <link rel="stylesheet" href="../../../assets/css/mario.css" /> -->
+
+        <script type="module" src="../../../assets/js/ejercicio/mates01.js" defer></script>
+
+        <!-- Título de la pestaña del navegador -->
+        <title>UF1303 | Elaboración de hojas de estilos</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+        <main class="agua">
+            <section class="ejercicios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios JavaScript</h2>
+                </header>
+                <article class="cuestionario">
+                    <h3>Ejercicios 01</h3>
+
+                    <section class="problema">
+                        <h4>1. Área de un círculo</h4>
+                        <p class="formula">A = π · r²</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>multiplicar</code> y la constante <code>PI</code>.</p>
+                        <form id="formCirculo">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="radioCirculo">Radio</label>
+                                        <input type="number" id="radioCirculo" name="radioCirculo" min="1" step="any" required="" inputmode="decimal" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-01" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section class="problema">
+                        <h4>2.- Teorema de Pitágoras</h4>
+                        <p class="formula">c = √(a² + b²)</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>sumar</code> y <code>raizCuadrada</code>.</p>
+                        <form id="formPitagoras">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="catetoA">Introduzca el valor del cateto A</label>
+                                        <input type="number" name="catetoA" id="catetoA" min="1" />
+                                    </li>
+                                    <li>
+                                        <label for="catetoB">Introduzca el valor del cateto B</label>
+                                        <input type="number" name="catetoB" id="catetoB" min="1" />
+                                    </li>
+                                </ul>
+                                <p class="botones">
+                                    <button type="submit">Calcular hipotenusa</button>
+                                    <button type="reset" class="secundario">Borrar</button>
+                                </p>
+                                <output id="mates-02" role="status"></output>
+                            </fieldset>
+                        </form>
+                    </section>
+                    <section class="problema">
+                        <h4>3.- Ecuación de segundo grado</h4>
+                        <p class="usa">Usa <code>sumar</code>, <code>restar</code> multiplicar <code>dividir</code> y <code>raizCuadrada</code>.</p>
+                        <form id="ecuacion2Grado">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="ecuacionA">Introduzca el valor del variable A</label>
+                                        <input type="number" name="ecuacionA" id="ecuacionA" min="1" />
+                                    </li>
+                                    <li>
+                                        <label for="ecuacionB">Introduzca el valor de la variable B</label>
+                                        <input type="number" name="ecuacionB" id="ecuacionB" max="-1" />
+                                    </li>
+                                    <li>
+                                        <label for="ecuacionC">Introduzca el valor de la variable C</label>
+                                        <input type="number" name="ecuacionC" id="ecuacionC" min="1" />
+                                    </li>
+                                </ul>
+                                <p class="botones">
+                                    <button type="submit">Calcular hipotenusa</button>
+                                    <button type="reset" class="secundario">Borrar</button>
+                                </p>
+                                <output id="mates-03" role="status"></output>
+                            </fieldset>
+                        </form>
+                    </section>
+                    <section class="problema">
+                        <h4>4. Área de un círculo</h4>
+                        <p class="formula">A = π · r²</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>multiplicar</code> y la constante <code>PI</code>.</p>
+                        <form id="formCircunferencia">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="radioCircunferencia">Radio</label>
+                                        <input type="number" id="radioCircunferencia" name="radioCircunferencia" min="1" step="any" required="" inputmode="decimal" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-04" role="status"></output>
+                        </form>
+                    </section>
+                </article>
+            </section>
+        </main>
+
+        <footer id="footer"></footer>
+
+        <script type="module">
+            async function includeHTML(selector, url) {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`Error cargando ${url}: ${response.status}`);
+                }
+
+                document.querySelector(selector).innerHTML = await response.text();
+            }
+
+            await Promise.all([includeHTML("#header", "../../../layouts/header.html"), includeHTML("#menu", "../../../layouts/menu.html"), includeHTML("#footer", "../../../layouts/footer.html")]);
+        </script>
+    </body>
+</html>
