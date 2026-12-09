@@ -19,8 +19,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
 
         <!-- Hover.css de ianlunn.github.io -->
-        <link rel="stylesheet" href="assets/hover.css" />
-        <link rel="stylesheet" href="assets/css/hover.css" />
+        <link rel="stylesheet" href="../../assets/hover.css" />
+        <link rel="stylesheet" href="../../assets/css/hover.css" />
 
         <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
 
@@ -39,28 +39,27 @@
         <link rel="stylesheet" href="../../assets/css/footer.css" />
         <link rel="stylesheet" href="../../assets/css/estilos.css" />
         <link rel="stylesheet" href="../../assets/css/formularios.css" />
-        <link rel="stylesheet" href="../../assets/css/hover-2.css" />
-        <link rel="stylesheet" href="../../assets/css/mario.css" />
+        <!-- <link rel="stylesheet" href="assets/css/hover-2.css" /> -->
+        <link rel="stylesheet" href="../../assets/css/mario02.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-        <script src="../../assets/js/mario.js" defer></script>
+        <script src="../../assets/js/mario02.js" defer></script>
         <!-- Título de la pestaña del navegador -->
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
-
     <body class="jsMario">
         <header id="header"></header>
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
         <main class="agua">
             <section class="marioClass">
                 <header class="img-before portada">
-                    <h2>Aprende JavaScript con el objeto Mario</h2>
+                    <h2>Aprende JavaScript con Mario</h2>
                 </header>
                 <article class="game">
                     <h3>Escenario de Mario</h3>
                     <div id="escenario" class="escenario">
                         <figure class="mario" id="mario">
-                            <img src="../../assets/img/mario_PNG11 (1).png" alt="Mario Bros" draggable="false" />
+                            <img src="../../assets/img/mario.png" alt="Mario Bros" draggable="false" />
                             <figcaption>Mario</figcaption>
                         </figure>
                     </div>
@@ -101,33 +100,27 @@
                         </li>
                     </ul>
                 </article>
-                <article class="controles movimiento">
-                    <h3>Movimiento</h3>
-                    <ul class="lista-botones">
-                        <li><button class="btn" id="btnAvanzar">Avanzar</button></li>
-                        <li><button class="btn" id="btnRetroceder">Retroceder</button></li>
-                        <li><button class="btn" id="btnSaltar">Saltar</button></li>
-                    </ul>
-                </article>
-                <article class="controles transformaciones">
-                    <h3>Transformaciones</h3>
-                    <ul class="lista-botones">
-                        <li><button class="btn" id="btnAumentar">Aumentar</button></li>
-                        <li><button class="btn" id="btnEncoger">Encoger</button></li>
-                        <li><button class="btn" id="btnRotar">Rotar</button></li>
-                        <li><button class="btn" id="btnDuplicar">Duplicar Mario</button></li>
-                        <li><button class="btn btn-reset" id="btnReset">Reiniciar</button></li>
+                <article id="paleta-colores">
+                    <h3>Paleta de colores</h3>
+                    <ul class="paleta">
+                        <li>crimson</li>
+                        <li>tomato</li>
+                        <li>darkorange</li>
+                        <li>gold</li>
+                        <li>yellowgreen</li>
+                        <li>seagreen</li>
+                        <li>teal</li>
+                        <li>deepskyblue</li>
+                        <li>royalblue</li>
+                        <li>mediumpurple</li>
+                        <li>orchid</li>
+                        <li>hotpink</li>
                     </ul>
                 </article>
             </section>
         </main>
+
         <footer id="footer"></footer>
+        <script id="module" src="../../assets/js/includes.html.js"></script>
     </body>
-    <script>
-        $(function () {
-            $("#header").load("../../layouts/header.html");
-            $("#menu").load("../../layouts/menu.html");
-            $("#footer").load("../../layouts/footer.html");
-        });
-    </script>
 </html>

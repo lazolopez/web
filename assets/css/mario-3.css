@@ -1,14 +1,14 @@
 @charset "UTF-8";
 
 :root {
-    --galeria-mario-1: url("../img/mario.png");
-    --galeria-mario-2: url("../img/Luigi.webp");
-    --galeria-mario-3: url("../img/Yoshi.webp");
-    --galeria-mario-4: url("../img/Bowser.webp");
-    --galeria-mario-5: url("../img/Wario.webp");
-    --galeria-mario-6: url("../img/PrincesaDaisy.webp");
-    --galeria-mario-7: url("../img/PrincesaPeach.webp");
-    --galeria-mario-8: url("../img/Donkey-Kong.webp");
+    --galeria-mario-1: url("../../assets/img/marioBros/mario.png");
+    --galeria-mario-2: url("../../assets/img/marioBros/luigi.webp");
+    --galeria-mario-3: url("../../assets/img/marioBros/yoshi.webp");
+    --galeria-mario-4: url("../../assets/img/marioBros/bowser.webp");
+    --galeria-mario-5: url("../../assets/img/marioBros/wario.webp");
+    --galeria-mario-6: url("../../assets/img/marioBros/princesaDaisy.webp");
+    --galeria-mario-7: url("../../assets/img/marioBros/princesaPeach.webp");
+    --galeria-mario-8: url("../../assets/img/marioBros/toad.webp");
 }
 
 /* CSS mínimo de apoyo: integra o sustituye por el de tu proyecto */

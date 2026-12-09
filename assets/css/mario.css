@@ -73,7 +73,7 @@ body.jsMario {
                     figure {
                         &.foto-mario {
                             &:before {
-                                background-image: url("../img/marioBros/mario.png");
+                                background-image: url("../../assets/img/marioBros/mario.png");
                                 background-size: contain;
                             }
                         }
