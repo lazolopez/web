@@ -1,14 +1,10 @@
 /* ─────────────────────────────────────────────────────────────
    futurista.css — Tema visual futurista para todo el proyecto.
 
-   Cómo usarlo: enlazarlo en CADA página, DESPUÉS de estilos.css:
-     <link rel="stylesheet" href="../../assets/css/futurista.css" />
-   Sobrescribe los estilos anteriores sin borrarlos: para volver al
-   aspecto original basta con quitar esa línea.
-
-   Fuentes: «Michroma» (títulos, ancha y técnica) y «Exo 2» (texto).
-   Paleta: abismo índigo, cian hielo (acción), plasma violeta (ambiente),
-   menta (correcto) y coral (error).
+   Enlazarlo en CADA página, DESPUÉS de estilos.css; quitar esa línea
+   devuelve el aspecto original. Usa anidamiento nativo de CSS (&):
+   Chrome 120+, Safari 17.2+, Firefox 117+.
+   Fuentes: «Michroma» (títulos) y «Exo 2» (texto).
    ───────────────────────────────────────────────────────────── */
 
 @import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300..700&family=Michroma&display=swap");
@@ -63,12 +59,7 @@ html body {
     background: var(--fx-cian);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+:is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--fx-titulos);
     font-weight: 400;
     line-height: 1.2;
@@ -79,10 +70,10 @@ a {
     color: var(--fx-cian);
     text-underline-offset: 0.25em;
     transition: color 0.2s;
-}
 
-a:hover {
-    color: #fff;
+    &:hover {
+        color: #fff;
+    }
 }
 
 :focus-visible {
@@ -96,51 +87,44 @@ main.agua {
 
 /* ========== Cabecera, menú y pie ========== */
 
-#header,
-#menu,
-#footer {
+:is(#header, #menu, #footer) {
     color: var(--fx-texto);
     background: rgba(7, 11, 31, 0.72);
     backdrop-filter: blur(12px);
-}
-
-#header,
-#menu {
-    border-bottom: 1px solid var(--fx-linea);
+    border-block: 1px solid var(--fx-linea);
 }
 
 #footer {
-    border-top: 1px solid var(--fx-linea);
     color: var(--fx-suave);
 }
 
-#menu ul,
-#menu li,
-#menu a {
-    background: transparent;
-    border-color: var(--fx-linea);
+/* fuera los bloques azul claro del menú anterior */
+#menu {
+    & ul,
+    & li,
+    & a {
+        background: transparent;
+        border-color: var(--fx-linea);
+    }
+
+    & li ul {
+        background: rgba(7, 11, 31, 0.96);
+        border: 1px solid var(--fx-linea);
+    }
 }
 
-#menu li ul {
-    background: rgba(7, 11, 31, 0.96);
-    border: 1px solid var(--fx-linea);
-}
-
-#menu a,
-#footer a {
+:is(#menu, #footer) a {
     color: var(--fx-texto);
     text-decoration: none;
     transition:
         color 0.2s,
         text-shadow 0.2s;
-}
 
-#menu a:hover,
-#menu a:focus-visible,
-#footer a:hover {
-    background: rgba(77, 232, 255, 0.08);
-    color: var(--fx-cian);
-    text-shadow: 0 0 14px rgba(77, 232, 255, 0.6);
+    &:is(:hover, :focus-visible) {
+        background: rgba(77, 232, 255, 0.08);
+        color: var(--fx-cian);
+        text-shadow: 0 0 14px rgba(77, 232, 255, 0.6);
+    }
 }
 
 /* ========== Portada y panel del formulario ========== */
@@ -169,239 +153,349 @@ body main .cuestionario {
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
     /* único momento animado de la página: el panel se «enciende» al cargar */
     animation: fx-arranque 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+    & h3 {
+        margin: 0 0 1.5rem;
+        font-size: 1.1rem;
+        color: var(--fx-cian);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
 }
 
-body main .cuestionario h3 {
-    margin: 0 0 1.5rem;
-    font-size: 1.1rem;
-    color: var(--fx-cian);
+/* ========== Formulario ========== */
+
+#form-inscripcion {
+    /* ----- Bloques (fieldset) ----- */
+
+    & fieldset {
+        box-sizing: border-box;
+        float: none;
+        width: 100%;
+        max-width: none;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        /* bloques interiores: marco fino con corchetes cian en dos esquinas */
+        & fieldset {
+            position: relative;
+            padding: 1.5rem 1.4rem 1.3rem;
+            background: rgba(7, 11, 31, 0.45);
+            border: 1px solid var(--fx-linea);
+            border-radius: var(--fx-esquina);
+            transition:
+                border-color 0.25s,
+                box-shadow 0.25s;
+
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                width: 16px;
+                height: 16px;
+                border: 0 solid var(--fx-cian);
+                pointer-events: none;
+            }
+
+            &::before {
+                top: -1px;
+                left: -1px;
+                border-width: 2px 0 0 2px;
+                border-top-left-radius: 3px;
+            }
+
+            &::after {
+                right: -1px;
+                bottom: -1px;
+                border-width: 0 2px 2px 0;
+                border-bottom-right-radius: 14px;
+            }
+
+            /* el bloque donde estás escribiendo se ilumina */
+            &:focus-within {
+                border-color: rgba(77, 232, 255, 0.5);
+                box-shadow: 0 0 32px rgba(77, 232, 255, 0.08);
+            }
+
+            & > legend {
+                padding: 0 0.6rem;
+                font-family: var(--fx-titulos);
+                font-size: 0.78rem;
+                letter-spacing: 0.05em;
+                color: var(--fx-cian);
+            }
+
+            @media (max-width: 640px) {
+                padding: 1.25rem 1rem 1rem;
+            }
+
+            /* 2 columnas: comentarios y condiciones ocupan todo el ancho */
+            @container panel (min-width: 52rem) {
+                &:has(textarea),
+                &:has(#acepto) {
+                    grid-column: 1 / -1;
+                }
+            }
+
+            /* 3 columnas: los comentarios vuelven a ocupar una sola */
+            @container panel (min-width: 76rem) {
+                &:has(textarea) {
+                    grid-column: auto;
+                }
+            }
+        }
+
+        & > label {
+            margin-bottom: 0.4rem;
+        }
+    }
+
+    /* el bloque exterior reparte los interiores en 1, 2 o 3 columnas */
+    & > fieldset {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+
+        @container panel (min-width: 52rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @container panel (min-width: 76rem) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        & > legend {
+            grid-column: 1 / -1;
+            margin-bottom: 1.1rem;
+            padding: 0;
+            font-size: 1rem;
+            color: var(--fx-texto);
+        }
+    }
+
+    /* la leyenda se dibuja sobre el marco, sin las cajas grises del estilo anterior */
+    & legend {
+        float: none;
+        width: auto;
+        margin-left: 0;
+        font-weight: 400;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    & .info {
+        margin: 0 0 1rem;
+        padding-left: 0.8rem;
+        font-size: 0.9rem;
+        color: var(--fx-suave);
+        border-left: 2px solid var(--fx-plasma);
+    }
+
+    & #grupo-referencias-otros {
+        margin-top: 1rem;
+    }
+
+    /* ----- Listas y etiquetas ----- */
+
+    & ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 1.1rem 1.5rem;
+    }
+
+    & li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+
+        &.textarea {
+            grid-column: 1 / -1;
+        }
+
+        /* radios y casillas: la opción y su texto en una fila */
+        &:has(> input[type="radio"]),
+        &:has(> input[type="checkbox"]) {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.7rem;
+
+            & label {
+                font-size: 1rem;
+                color: var(--fx-texto);
+            }
+        }
+    }
+
+    & label {
+        display: block;
+        margin: 0;
+        line-height: 1.35;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--fx-suave);
+    }
+
+    & input[type="radio"],
+    & input[type="checkbox"] {
+        flex: none;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin: 0;
+        accent-color: var(--fx-cian);
+    }
+
+    /* ----- Campos de texto, selects y textarea ----- */
+    /* :where() deja la especificidad en lo mínimo: así [aria-invalid] (más abajo) puede cambiar el color */
+
+    & :where(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="reset"]), select, textarea) {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 2.75rem;
+        margin: 0;
+        padding: 0.65rem 0.9rem;
+        font: inherit;
+        color: var(--fx-texto);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(120, 160, 255, 0.38);
+        border-bottom: 2px solid rgba(77, 232, 255, 0.35);
+        border-radius: var(--fx-esquina);
+        transition:
+            border-color 0.2s,
+            background-color 0.2s,
+            box-shadow 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: var(--fx-cian);
+            background-color: rgba(77, 232, 255, 0.06);
+            box-shadow:
+                0 0 0 3px rgba(77, 232, 255, 0.16),
+                0 0 22px rgba(77, 232, 255, 0.22);
+        }
+    }
+
+    & ::placeholder {
+        color: rgba(157, 176, 224, 0.55);
+    }
+
+    & textarea {
+        min-height: 7rem;
+        resize: vertical;
+    }
+
+    & select {
+        appearance: none;
+        padding-right: 2.4rem;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%234de8ff' stroke-width='2'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 0.9rem center;
+    }
+
+    & option {
+        color: var(--fx-texto);
+        background: var(--fx-panel);
+    }
+
+    & input:-webkit-autofill {
+        -webkit-text-fill-color: var(--fx-texto);
+        box-shadow: 0 0 0 100px #101a46 inset;
+    }
+
+    /* ----- Campo correcto / incorrecto (aria-invalid lo pone inscripcion.js) ----- */
+
+    & [aria-invalid="true"] {
+        border-color: var(--fx-error);
+        background-color: rgba(255, 93, 122, 0.09);
+        box-shadow: 0 0 18px rgba(255, 93, 122, 0.22);
+    }
+
+    & [aria-invalid="false"] {
+        border-color: var(--fx-ok);
+        background-color: rgba(92, 255, 177, 0.06);
+        box-shadow: 0 0 14px rgba(92, 255, 177, 0.14);
+    }
+
+    /* ----- Botones ----- */
+
+    & ul.enviar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+
+        @media (max-width: 640px) {
+            justify-content: stretch;
+
+            & li,
+            & input {
+                width: 100%;
+            }
+        }
+    }
+
+    & input[type="submit"],
+    & input[type="reset"] {
+        min-height: 2.75rem;
+        padding: 0.85rem 1.7rem;
+        font-family: var(--fx-titulos);
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        border-radius: var(--fx-esquina);
+        transition:
+            transform 0.15s,
+            box-shadow 0.2s,
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    & input[type="submit"] {
+        color: var(--fx-abismo);
+        background: var(--fx-cian);
+        border: 0;
+        box-shadow: 0 0 22px rgba(77, 232, 255, 0.35);
+
+        &:hover {
+            background: #fff;
+            box-shadow: 0 0 34px rgba(77, 232, 255, 0.6);
+            transform: translateY(-2px);
+        }
+    }
+
+    & input[type="reset"] {
+        color: var(--fx-suave);
+        background: transparent;
+        border: 1px solid var(--fx-linea);
+
+        &:hover {
+            color: var(--fx-texto);
+            border-color: var(--fx-suave);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        & * {
+            transition: none !important;
+        }
+    }
 }
 
-/* ========== Formulario: bloques ========== */
-
-#form-inscripcion fieldset {
-    box-sizing: border-box;
-    float: none;
-    width: 100%;
-    max-width: none;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-/* la leyenda se dibuja sobre el marco, sin las cajas grises del estilo anterior */
-#form-inscripcion legend {
-    float: none;
-    width: auto;
-    margin-left: 0;
-    font-weight: 400;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    text-shadow: none;
-}
-
-/* bloques del formulario en cuadrícula: 1 columna en móvil, más en pantallas anchas */
-#form-inscripcion > fieldset {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-}
-
-#form-inscripcion > fieldset > legend {
-    grid-column: 1 / -1;
-}
-
-#form-inscripcion > fieldset > legend {
-    margin-bottom: 1.1rem;
-    padding: 0;
-    font-size: 1rem;
-    color: var(--fx-texto);
-}
-
-/* bloques interiores: marco fino con corchetes cian en dos esquinas */
-#form-inscripcion fieldset fieldset {
-    position: relative;
-    margin: 0;
-    padding: 1.5rem 1.4rem 1.3rem;
-    background: rgba(7, 11, 31, 0.45);
-    border: 1px solid var(--fx-linea);
-    border-radius: var(--fx-esquina);
-    transition:
-        border-color 0.25s,
-        box-shadow 0.25s;
-}
-
-#form-inscripcion fieldset fieldset::before,
-#form-inscripcion fieldset fieldset::after {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 0 solid var(--fx-cian);
-    pointer-events: none;
-}
-
-#form-inscripcion fieldset fieldset::before {
-    top: -1px;
-    left: -1px;
-    border-width: 2px 0 0 2px;
-    border-top-left-radius: 3px;
-}
-
-#form-inscripcion fieldset fieldset::after {
-    right: -1px;
-    bottom: -1px;
-    border-width: 0 2px 2px 0;
-    border-bottom-right-radius: 14px;
-}
-
-/* el bloque donde estás escribiendo se ilumina */
-#form-inscripcion fieldset fieldset:focus-within {
-    border-color: rgba(77, 232, 255, 0.5);
-    box-shadow: 0 0 32px rgba(77, 232, 255, 0.08);
-}
-
-#form-inscripcion fieldset fieldset > legend {
-    padding: 0 0.6rem;
-    font-family: var(--fx-titulos);
-    font-size: 0.78rem;
-    letter-spacing: 0.05em;
-    color: var(--fx-cian);
-}
-
-#form-inscripcion .info {
-    margin: 0 0 1rem;
-    padding-left: 0.8rem;
-    font-size: 0.9rem;
-    color: var(--fx-suave);
-    border-left: 2px solid var(--fx-plasma);
-}
-
-/* ========== Formulario: listas y campos ========== */
-
-#form-inscripcion ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 1.1rem 1.5rem;
-}
-
-#form-inscripcion li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-}
-
-#form-inscripcion li.textarea {
-    grid-column: 1 / -1;
-}
-
-/* radios y casillas: la opción y su texto en una fila */
-#form-inscripcion li:has(> input[type="radio"]),
-#form-inscripcion li:has(> input[type="checkbox"]) {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.7rem;
-}
-
-#form-inscripcion label {
-    display: block;
-    margin: 0;
-    line-height: 1.35;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--fx-suave);
-}
-
-#form-inscripcion input[type="radio"],
-#form-inscripcion input[type="checkbox"] {
-    flex: none;
-    width: 1.15rem;
-    height: 1.15rem;
-    margin: 0;
-    accent-color: var(--fx-cian);
-}
-
-#form-inscripcion li:has(> input[type="radio"]) label,
-#form-inscripcion li:has(> input[type="checkbox"]) label {
-    font-size: 1rem;
-    color: var(--fx-texto);
-}
-
-#form-inscripcion input:not([type="radio"], [type="checkbox"], [type="submit"], [type="reset"]),
-#form-inscripcion select,
-#form-inscripcion textarea {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 2.75rem;
-    margin: 0;
-    padding: 0.65rem 0.9rem;
-    font: inherit;
-    color: var(--fx-texto);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(120, 160, 255, 0.38);
-    border-bottom: 2px solid rgba(77, 232, 255, 0.35);
-    border-radius: var(--fx-esquina);
-    transition:
-        border-color 0.2s,
-        background-color 0.2s,
-        box-shadow 0.2s;
-}
-
-#form-inscripcion ::placeholder {
-    color: rgba(157, 176, 224, 0.55);
-}
-
-#form-inscripcion textarea {
-    min-height: 7rem;
-    resize: vertical;
-}
-
-#form-inscripcion select {
-    appearance: none;
-    padding-right: 2.4rem;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%234de8ff' stroke-width='2'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 0.9rem center;
-}
-
-#form-inscripcion option {
-    color: var(--fx-texto);
-    background: var(--fx-panel);
-}
-
-#form-inscripcion input:-webkit-autofill {
-    -webkit-text-fill-color: var(--fx-texto);
-    box-shadow: 0 0 0 100px #101a46 inset;
-}
-
-#form-inscripcion input:not([type="radio"], [type="checkbox"], [type="submit"], [type="reset"]):focus,
-#form-inscripcion select:focus,
-#form-inscripcion textarea:focus {
-    outline: none;
-    border-color: var(--fx-cian);
-    background-color: rgba(77, 232, 255, 0.06);
-    box-shadow:
-        0 0 0 3px rgba(77, 232, 255, 0.16),
-        0 0 22px rgba(77, 232, 255, 0.22);
-}
-
-#form-inscripcion fieldset > label {
-    margin-bottom: 0.4rem;
-}
-
-#form-inscripcion #grupo-referencias-otros {
-    margin-top: 1rem;
-}
+/* ========== Contador y mensaje de error ========== */
 
 #contador-comentarios {
     margin: 0;
@@ -409,23 +503,6 @@ body main .cuestionario h3 {
     text-align: right;
     color: var(--fx-suave);
 }
-
-/* ========== Formulario: campo correcto / incorrecto ========== */
-/* (aria-invalid lo pone inscripcion.js al validar) */
-
-#form-inscripcion [aria-invalid="true"] {
-    border-color: var(--fx-error);
-    background-color: rgba(255, 93, 122, 0.09);
-    box-shadow: 0 0 18px rgba(255, 93, 122, 0.22);
-}
-
-#form-inscripcion [aria-invalid="false"] {
-    border-color: var(--fx-ok);
-    background-color: rgba(92, 255, 177, 0.06);
-    box-shadow: 0 0 14px rgba(92, 255, 177, 0.14);
-}
-
-/* ========== Formulario: mensaje de error y botones ========== */
 
 #errores {
     display: block;
@@ -436,113 +513,17 @@ body main .cuestionario h3 {
     background: rgba(255, 93, 122, 0.1);
     border-left: 3px solid var(--fx-error);
     border-radius: 2px 10px 2px 10px;
+
+    &:empty {
+        display: none;
+    }
 }
 
-#errores:empty {
-    display: none;
-}
-
-#form-inscripcion ul.enviar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.9rem;
-    margin-top: 1.5rem;
-}
-
-#form-inscripcion input[type="submit"],
-#form-inscripcion input[type="reset"] {
-    min-height: 2.75rem;
-    padding: 0.85rem 1.7rem;
-    font-family: var(--fx-titulos);
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    border-radius: 4px 14px 4px 14px;
-    transition:
-        transform 0.15s,
-        box-shadow 0.2s,
-        background-color 0.2s,
-        color 0.2s;
-}
-
-#form-inscripcion input[type="submit"] {
-    color: var(--fx-abismo);
-    background: var(--fx-cian);
-    border: 0;
-    box-shadow: 0 0 22px rgba(77, 232, 255, 0.35);
-}
-
-#form-inscripcion input[type="submit"]:hover {
-    background: #fff;
-    box-shadow: 0 0 34px rgba(77, 232, 255, 0.6);
-    transform: translateY(-2px);
-}
-
-#form-inscripcion input[type="reset"] {
-    color: var(--fx-suave);
-    background: transparent;
-    border: 1px solid var(--fx-linea);
-}
-
-#form-inscripcion input[type="reset"]:hover {
-    color: var(--fx-texto);
-    border-color: var(--fx-suave);
-}
-
-/* ========== Animación y accesibilidad ========== */
+/* ========== Animación ========== */
 
 @keyframes fx-arranque {
     from {
         opacity: 0.2;
         clip-path: inset(0 0 100% 0);
-    }
-}
-
-/* 2 columnas cuando el panel tiene sitio; comentarios y condiciones ocupan todo el ancho */
-@container panel (min-width: 52rem) {
-    #form-inscripcion > fieldset {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    #form-inscripcion fieldset fieldset:has(textarea),
-    #form-inscripcion fieldset fieldset:has(#acepto) {
-        grid-column: 1 / -1;
-    }
-}
-
-/* 3 columnas en pantallas muy anchas */
-@container panel (min-width: 76rem) {
-    #form-inscripcion > fieldset {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    #form-inscripcion fieldset fieldset:has(textarea) {
-        grid-column: auto;
-    }
-}
-
-@media (max-width: 640px) {
-    #form-inscripcion fieldset fieldset {
-        padding: 1.25rem 1rem 1rem;
-    }
-
-    #form-inscripcion ul.enviar {
-        justify-content: stretch;
-    }
-
-    #form-inscripcion ul.enviar li,
-    #form-inscripcion ul.enviar input {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cuestionario {
-        animation: none;
-    }
-
-    #form-inscripcion * {
-        transition: none !important;
     }
 }
