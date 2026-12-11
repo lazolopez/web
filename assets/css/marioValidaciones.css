@@ -1,17 +1,21 @@
 /* ─────────────────────────────────────────────────────────────
-   marioValidaciones.css — Estética retro de 8 bits para
+   marioValidaciones.css — Marcador y avisos del juego de
    assets/js/formularios/marioValidaciones/marioValidaciones.js
-   Fuente de píxeles: "Press Start 2P" (Google Fonts, licencia OFL).
+   Estética retro-futurista: sprites de 8 bits (corazón y moneda)
+   dentro de paneles de cristal con brillo de neón.
+   Fuente: "Michroma" (Google Fonts), la misma de futurista.css.
    ───────────────────────────────────────────────────────────── */
 
 :root {
-    --juego-fuente: "Press Start 2P", ui-monospace, monospace;
-    --juego-azul: #1b1f6b;
-    --juego-amarillo: #ffc61a;
-    --juego-blanco: #fff;
-    --juego-rojo: #e8283c;
-    --juego-verde: #2ecc71;
-    --juego-sombra: 3px 3px 0 #000;
+    --juego-fuente: "Michroma", "Exo 2", system-ui, sans-serif;
+    --juego-azul: #0a1030;
+    --juego-cian: #4de8ff;
+    --juego-amarillo: #ffd34d;
+    --juego-blanco: #e6eeff;
+    --juego-rojo: #ff5d7a;
+    --juego-verde: #5cffb1;
+    --juego-sombra: 0 0 8px rgba(77, 232, 255, 0.55);
+    --juego-esquina: 3px 12px 3px 12px;
 }
 
 /* ========== Marcador fijo: vidas, puntos y sonido ========== */
@@ -24,16 +28,17 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 10px 14px;
+    padding: 10px 16px;
     font-family: var(--juego-fuente);
-    font-size: 11px;
+    font-size: 10px;
     color: var(--juego-blanco);
-    background: var(--juego-azul);
-    border: 4px solid var(--juego-blanco);
+    background: rgba(10, 16, 48, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(77, 232, 255, 0.55);
+    border-radius: 4px 16px 4px 16px;
     box-shadow:
-        0 0 0 4px #000,
-        6px 6px 0 4px rgba(0, 0, 0, 0.35);
-    image-rendering: pixelated;
+        0 0 22px rgba(77, 232, 255, 0.25),
+        inset 0 0 18px rgba(139, 92, 255, 0.18);
 }
 
 .juego-corazones {
@@ -60,16 +65,18 @@
 
 .juego-sonido {
     font: inherit;
-    font-size: 9px;
-    color: var(--juego-azul);
-    background: var(--juego-amarillo);
-    border: 3px solid #000;
-    padding: 6px 8px;
+    font-size: 8px;
+    color: #06102a;
+    background: var(--juego-cian);
+    border: 0;
+    border-radius: 3px 9px 3px 9px;
+    padding: 7px 10px;
     cursor: pointer;
 }
 
 .juego-sonido[aria-pressed="false"] {
-    background: #9aa0a6;
+    color: var(--juego-blanco);
+    background: #4a5578;
 }
 
 /* Al perder una vida, el marcador tiembla */
@@ -83,16 +90,18 @@
     position: fixed;
     z-index: 1001;
     max-width: 300px;
-    padding: 6px 10px;
+    padding: 8px 12px;
     font-family: var(--juego-fuente);
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 10px;
+    line-height: 1.6;
     color: var(--juego-blanco);
     text-shadow: var(--juego-sombra);
-    background: #141414; /* opaco: el texto de detrás no se transparenta */
-    border: 3px solid var(--juego-blanco);
+    background: rgba(8, 12, 36, 0.95); /* opaco: el texto de detrás no se transparenta */
+    border: 1px solid var(--juego-blanco);
+    border-radius: var(--juego-esquina);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
     pointer-events: none; /* no tapa los clics del formulario */
-    animation: juego-subir 1.2s steps(12) forwards;
+    animation: juego-subir 1.2s ease-out forwards;
 }
 
 /* Moneda o corazón + texto, en una fila */
@@ -110,11 +119,12 @@
     line-height: 1.7;
     color: var(--juego-blanco);
     text-shadow: 2px 2px 0 #000;
-    border-top: 2px dashed var(--juego-rojo);
+    border-top: 1px dashed var(--juego-rojo);
 }
 
 .juego-aviso.exito {
     border-color: var(--juego-amarillo);
+    box-shadow: 0 0 18px rgba(255, 211, 77, 0.35);
 }
 
 .juego-aviso.exito span {
@@ -129,7 +139,7 @@
 .juego-aviso-vida {
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 2px dashed var(--juego-verde);
+    border-top: 1px dashed var(--juego-verde);
 }
 
 .juego-aviso.exito .juego-aviso-vida span {
@@ -142,6 +152,7 @@
 
 .juego-aviso.fallo {
     border-color: var(--juego-rojo);
+    box-shadow: 0 0 18px rgba(255, 93, 122, 0.35);
     /* más tiempo para leer el mensaje: igual que DURACION_AVISO_FALLO en el JS */
     animation-duration: 3s;
 }
@@ -158,7 +169,8 @@
     z-index: 2000;
     display: grid;
     place-items: center;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(3, 5, 18, 0.82);
+    backdrop-filter: blur(6px);
 }
 
 .juego-ventana {
@@ -167,56 +179,59 @@
     text-align: center;
     font-family: var(--juego-fuente);
     color: var(--juego-blanco);
-    background: var(--juego-azul);
-    border: 6px solid var(--juego-blanco);
+    background: linear-gradient(160deg, #101a4a, #0a0f2c);
+    border: 1px solid var(--juego-cian);
+    border-radius: 6px 28px 6px 28px;
     box-shadow:
-        0 0 0 6px #000,
-        12px 12px 0 6px rgba(0, 0, 0, 0.5);
-    animation: juego-aparecer 0.35s steps(5);
+        0 0 40px rgba(77, 232, 255, 0.3),
+        inset 0 0 30px rgba(139, 92, 255, 0.2);
+    animation: juego-aparecer 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .juego-titulo {
     margin: 0 0 18px;
-    font-size: clamp(26px, 6vw, 44px);
+    font-size: clamp(22px, 5vw, 36px);
     color: var(--juego-rojo);
-    text-shadow: 4px 4px 0 #000;
+    text-shadow: 0 0 18px rgba(255, 93, 122, 0.6);
     animation: juego-parpadeo 0.8s steps(1) infinite;
 }
 
 .juego-subtitulo {
     margin: 0 0 22px;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--juego-amarillo);
 }
 
 .juego-error {
     margin: 0 0 26px;
     padding: 14px;
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.8;
-    background: #000;
-    border: 3px dashed var(--juego-rojo);
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--juego-rojo);
+    border-radius: var(--juego-esquina);
 }
 
 .juego-boton {
     font-family: var(--juego-fuente);
-    font-size: 13px;
-    padding: 12px 18px;
-    color: var(--juego-azul);
-    background: var(--juego-amarillo);
-    border: 4px solid #000;
-    box-shadow: 4px 4px 0 #000;
+    font-size: 11px;
+    padding: 12px 20px;
+    color: #06102a;
+    background: var(--juego-cian);
+    border: 0;
+    border-radius: 4px 14px 4px 14px;
+    box-shadow: 0 0 22px rgba(77, 232, 255, 0.4);
     cursor: pointer;
 }
 
 .juego-boton:hover,
 .juego-boton:focus-visible {
     background: var(--juego-verde);
-    outline: 3px solid var(--juego-blanco);
+    outline: 2px solid var(--juego-blanco);
     outline-offset: 3px;
 }
 
-/* ========== Animaciones (con pasos, como en las consolas antiguas) ========== */
+/* ========== Animaciones ========== */
 
 @keyframes juego-subir {
     0% {
@@ -265,6 +280,24 @@
 @keyframes juego-parpadeo {
     50% {
         color: var(--juego-amarillo);
+    }
+}
+
+/* En móvil el marcador pasa abajo para no tapar el formulario */
+@media (max-width: 640px) {
+    .juego-marcador {
+        top: auto;
+        right: 8px;
+        bottom: 8px;
+        left: 8px;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    /* hueco para que la barra fija no tape el botón Enviar */
+    body {
+        padding-bottom: 72px;
     }
 }
 

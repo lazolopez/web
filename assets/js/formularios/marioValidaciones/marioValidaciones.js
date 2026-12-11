@@ -7,6 +7,7 @@
  * - Cada campo que pasa a incorrecto (rojo) quita un corazón, y el aviso
  *   flotante muestra su mensaje de error.
  * - Si corriges un campo que te había quitado un corazón, lo recuperas.
+ * - Al llegar a 300 puntos se gana un corazón extra (de 3 a 4 vidas).
  * - Un campo que se deja VACÍO no quita corazón: solo se castigan los
  *   errores de lo que se ha escrito, no el hecho de no haber rellenado aún.
  * - Con 3 corazones perdidos aparece la ventana «¡BOTARATE!» con el error.
@@ -44,6 +45,13 @@ const VIDAS_INICIALES = 3;
  * @type {number}
  */
 const PUNTOS_POR_ACIERTO = 100;
+
+/**
+ * Puntos con los que se gana el corazón extra (una sola vez por partida).
+ * Con 100 puntos por acierto, 300 puntos son 3 monedas.
+ * @type {number}
+ */
+const PUNTOS_VIDA_EXTRA = 300;
 
 /**
  * Milisegundos que se ve el aviso flotante de acierto.
@@ -121,6 +129,12 @@ const SONIDOS = {
  * @type {number}
  */
 let vidas = VIDAS_INICIALES;
+
+/**
+ * Máximo de vidas. Empieza en VIDAS_INICIALES y sube en 1 al ganar el corazón extra.
+ * @type {number}
+ */
+let vidasMaximas = VIDAS_INICIALES;
 
 /** @type {number} */
 let puntos = 0;
@@ -258,6 +272,20 @@ function cambiarSonido() {
 // ─────────────────────────────────────────────────────────────
 
 /**
+ * Crea un corazón del marcador (un <span> con el corazón de píxeles dentro).
+ *
+ * @returns {HTMLSpanElement} El corazón, listo para añadir al marcador.
+ */
+function crearCorazon() {
+    const corazon = document.createElement("span");
+
+    corazon.className = "juego-corazon";
+    corazon.appendChild(dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 4));
+
+    return corazon;
+}
+
+/**
  * Crea el marcador fijo de la esquina: corazones, puntos y botón de sonido.
  *
  * @returns {void}
@@ -268,7 +296,6 @@ function crearMarcador() {
     const textoPuntos = document.createElement("div");
     const boton = document.createElement("button");
     let i;
-    let corazon;
 
     marcador.className = "juego-marcador";
     corazones.className = "juego-corazones";
@@ -279,10 +306,7 @@ function crearMarcador() {
     boton.setAttribute("aria-pressed", "true");
 
     for (i = 0; i < VIDAS_INICIALES; i++) {
-        corazon = document.createElement("span");
-        corazon.className = "juego-corazon";
-        corazon.appendChild(dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 4));
-        corazones.appendChild(corazon);
+        corazones.appendChild(crearCorazon());
     }
 
     boton.addEventListener("click", () => {
@@ -351,7 +375,7 @@ function leerMensajeError(campo) {
 /**
  * Muestra un aviso flotante junto a un campo, que sube y se desvanece.
  * - Éxito: moneda que gira y una palabra de ánimo con «+100».
- *   Si además se recupera un corazón, debajo sale «¡+1 VIDA!».
+ *   Si además se gana o se recupera un corazón, debajo sale un texto («¡+1 VIDA!»…).
  * - Fallo: corazón, «¡AY! −1» y, debajo, el mensaje de error del campo.
  *
  * El aviso se coloca encima del campo, para no tapar el siguiente, que es
@@ -360,10 +384,10 @@ function leerMensajeError(campo) {
  *
  * @param {HTMLElement} campo - Campo junto al que aparece el aviso.
  * @param {boolean} esExito - true para el aviso de éxito; false para el de fallo.
- * @param {boolean} [recuperaVida=false] - true si en este acierto se recupera un corazón.
+ * @param {string} [mensajeVida=""] - Texto de la fila de vida («¡+1 VIDA!»); "" si no hay.
  * @returns {void}
  */
-function mostrarAviso(campo, esExito, recuperaVida = false) {
+function mostrarAviso(campo, esExito, mensajeVida = "") {
     const caja = campo.getBoundingClientRect();
     const aviso = document.createElement("div");
     const cabecera = document.createElement("div");
@@ -389,11 +413,11 @@ function mostrarAviso(campo, esExito, recuperaVida = false) {
     cabecera.appendChild(texto);
     aviso.appendChild(cabecera);
 
-    if (esExito && recuperaVida) {
+    if (esExito && mensajeVida !== "") {
         filaVida = document.createElement("div");
         textoVida = document.createElement("span");
         filaVida.className = "juego-aviso-cabecera juego-aviso-vida";
-        textoVida.textContent = "¡+1 VIDA!";
+        textoVida.textContent = mensajeVida;
         filaVida.appendChild(dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 3));
         filaVida.appendChild(textoVida);
         aviso.appendChild(filaVida);
@@ -426,23 +450,50 @@ function mostrarAviso(campo, esExito, recuperaVida = false) {
 
 /**
  * Un campo ha pasado a correcto: moneda, sonido y puntos.
- * Si en ese acierto se ha recuperado un corazón, suena la melodía de vida.
+ * Si en ese acierto se ha recuperado un corazón o se ha llegado a
+ * PUNTOS_VIDA_EXTRA, el aviso lo dice y suena la melodía de vida.
  *
  * @param {HTMLElement} campo - Campo correcto.
  * @param {boolean} recuperaVida - true si se ha recuperado un corazón.
  * @returns {void}
  */
 function ganarPuntos(campo, recuperaVida) {
+    const ganaExtra = vidasMaximas === VIDAS_INICIALES && puntos + PUNTOS_POR_ACIERTO >= PUNTOS_VIDA_EXTRA;
+    let mensajeVida = "";
+
     puntos = puntos + PUNTOS_POR_ACIERTO;
     pintarPuntos();
-    mostrarAviso(campo, true, recuperaVida);
-    sonar(recuperaVida ? SONIDOS.vida : SONIDOS.exito);
+
+    if (ganaExtra) {
+        anadirCorazonExtra();
+        mensajeVida = recuperaVida ? "¡+2 VIDAS!" : "¡VIDA EXTRA!";
+    } else if (recuperaVida) {
+        mensajeVida = "¡+1 VIDA!";
+    }
+
+    mostrarAviso(campo, true, mensajeVida);
+    sonar(mensajeVida !== "" ? SONIDOS.vida : SONIDOS.exito);
+}
+
+/**
+ * Añade un corazón extra al marcador: sube el máximo de vidas y da esa vida.
+ * Solo se llama una vez por partida (ganarPuntos lo comprueba con vidasMaximas).
+ *
+ * @returns {void}
+ */
+function anadirCorazonExtra() {
+    const corazones = document.querySelector(".juego-corazones");
+
+    corazones.appendChild(crearCorazon());
+    vidasMaximas = vidasMaximas + 1;
+    vidas = vidas + 1;
+    pintarVidas();
 }
 
 /**
  * Un campo que había costado un corazón se ha corregido: el corazón vuelve.
  * Solo se devuelve si ese campo había quitado un corazón (camposConVidaPerdida)
- * y nunca se pasa de VIDAS_INICIALES.
+ * y nunca se pasa de vidasMaximas.
  *
  * @param {HTMLElement} campo - Campo que acaba de pasar a correcto.
  * @returns {boolean} true si se ha recuperado un corazón.
@@ -453,7 +504,7 @@ function ganarPuntos(campo, recuperaVida) {
 function recuperarVida(campo) {
     const costoVida = camposConVidaPerdida.delete(campo.id);
 
-    if (!costoVida || vidas >= VIDAS_INICIALES) {
+    if (!costoVida || vidas >= vidasMaximas) {
         return false;
     }
 
@@ -542,7 +593,8 @@ function terminarPartida(campo) {
 }
 
 /**
- * Cierra la ventana «¡BOTARATE!», devuelve las vidas y lleva el cursor al campo.
+ * Cierra la ventana «¡BOTARATE!», devuelve todas las vidas (también el corazón
+ * extra, si ya se había ganado) y lleva el cursor al campo.
  *
  * @param {HTMLElement} fondo - Fondo oscuro que contiene la ventana.
  * @param {HTMLElement} campo - Campo que hay que corregir.
@@ -552,7 +604,7 @@ function volverAJugar(fondo, campo) {
     const destino = campo.matches("fieldset") ? campo.querySelector("input") : campo;
 
     fondo.remove();
-    vidas = VIDAS_INICIALES;
+    vidas = vidasMaximas; // el corazón extra ya ganado se conserva
     camposConVidaPerdida.clear();
     partidaTerminada = false;
     pintarVidas();
@@ -560,17 +612,26 @@ function volverAJugar(fondo, campo) {
 }
 
 /**
- * Empieza de cero: vidas, puntos y sin ventana. Se usa al pulsar Borrar.
+ * Empieza de cero: vidas (sin el corazón extra), puntos y sin ventana.
+ * Se usa al pulsar Borrar.
  *
  * @returns {void}
  */
 function reiniciarJuego() {
     const fondo = document.querySelector(".juego-fondo");
+    const corazones = document.querySelectorAll(".juego-corazon");
+    let i;
 
     if (fondo !== null) {
         fondo.remove();
     }
 
+    // fuera el corazón extra: se vuelve a las vidas iniciales
+    for (i = VIDAS_INICIALES; i < corazones.length; i++) {
+        corazones[i].remove();
+    }
+
+    vidasMaximas = VIDAS_INICIALES;
     vidas = VIDAS_INICIALES;
     puntos = 0;
     camposConVidaPerdida.clear();
