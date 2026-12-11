@@ -6,6 +6,9 @@
  * - Cada campo que pasa a correcto (verde) da una moneda y 100 puntos.
  * - Cada campo que pasa a incorrecto (rojo) quita un corazón, y el aviso
  *   flotante muestra su mensaje de error.
+ * - Si corriges un campo que te había quitado un corazón, lo recuperas.
+ * - Un campo que se deja VACÍO no quita corazón: solo se castigan los
+ *   errores de lo que se ha escrito, no el hecho de no haber rellenado aún.
  * - Con 3 corazones perdidos aparece la ventana «¡BOTARATE!» con el error.
  *
  * No toca la validación ni la necesita: solo OBSERVA el atributo aria-invalid
@@ -99,6 +102,12 @@ const SONIDOS = {
         [220, 0.09],
         [165, 0.16],
     ],
+    vida: [
+        [523, 0.07],
+        [659, 0.07],
+        [784, 0.07],
+        [1046, 0.16],
+    ],
     finPartida: [
         [523, 0.12],
         [392, 0.12],
@@ -131,6 +140,14 @@ let sonidoActivo = true;
  * @type {AudioContext | null}
  */
 let audio = null;
+
+/**
+ * Ids de los campos que han costado un corazón y siguen mal.
+ * Sirve para devolver el corazón SOLO al corregir uno de esos campos
+ * y para no pasar nunca del máximo de vidas.
+ * @type {Set<string>}
+ */
+const camposConVidaPerdida = new Set();
 
 // ─────────────────────────────────────────────────────────────
 //      --- Dibujar píxeles ---
@@ -334,6 +351,7 @@ function leerMensajeError(campo) {
 /**
  * Muestra un aviso flotante junto a un campo, que sube y se desvanece.
  * - Éxito: moneda que gira y una palabra de ánimo con «+100».
+ *   Si además se recupera un corazón, debajo sale «¡+1 VIDA!».
  * - Fallo: corazón, «¡AY! −1» y, debajo, el mensaje de error del campo.
  *
  * El aviso se coloca encima del campo, para no tapar el siguiente, que es
@@ -342,9 +360,10 @@ function leerMensajeError(campo) {
  *
  * @param {HTMLElement} campo - Campo junto al que aparece el aviso.
  * @param {boolean} esExito - true para el aviso de éxito; false para el de fallo.
+ * @param {boolean} [recuperaVida=false] - true si en este acierto se recupera un corazón.
  * @returns {void}
  */
-function mostrarAviso(campo, esExito) {
+function mostrarAviso(campo, esExito, recuperaVida = false) {
     const caja = campo.getBoundingClientRect();
     const aviso = document.createElement("div");
     const cabecera = document.createElement("div");
@@ -352,6 +371,8 @@ function mostrarAviso(campo, esExito) {
     const palabra = PALABRAS_EXITO[Math.floor(Math.random() * PALABRAS_EXITO.length)];
     const mensaje = esExito ? "" : leerMensajeError(campo);
     let detalle;
+    let filaVida;
+    let textoVida;
 
     aviso.className = esExito ? "juego-aviso exito" : "juego-aviso fallo";
     aviso.setAttribute("aria-hidden", "true"); // decorativo: el mensaje real está en #errores
@@ -367,6 +388,16 @@ function mostrarAviso(campo, esExito) {
 
     cabecera.appendChild(texto);
     aviso.appendChild(cabecera);
+
+    if (esExito && recuperaVida) {
+        filaVida = document.createElement("div");
+        textoVida = document.createElement("span");
+        filaVida.className = "juego-aviso-cabecera juego-aviso-vida";
+        textoVida.textContent = "¡+1 VIDA!";
+        filaVida.appendChild(dibujarPixeles(PIXELES_CORAZON, COLORES.corazon, 3));
+        filaVida.appendChild(textoVida);
+        aviso.appendChild(filaVida);
+    }
 
     if (mensaje !== "") {
         detalle = document.createElement("p");
@@ -395,15 +426,41 @@ function mostrarAviso(campo, esExito) {
 
 /**
  * Un campo ha pasado a correcto: moneda, sonido y puntos.
+ * Si en ese acierto se ha recuperado un corazón, suena la melodía de vida.
  *
  * @param {HTMLElement} campo - Campo correcto.
+ * @param {boolean} recuperaVida - true si se ha recuperado un corazón.
  * @returns {void}
  */
-function ganarPuntos(campo) {
+function ganarPuntos(campo, recuperaVida) {
     puntos = puntos + PUNTOS_POR_ACIERTO;
     pintarPuntos();
-    mostrarAviso(campo, true);
-    sonar(SONIDOS.exito);
+    mostrarAviso(campo, true, recuperaVida);
+    sonar(recuperaVida ? SONIDOS.vida : SONIDOS.exito);
+}
+
+/**
+ * Un campo que había costado un corazón se ha corregido: el corazón vuelve.
+ * Solo se devuelve si ese campo había quitado un corazón (camposConVidaPerdida)
+ * y nunca se pasa de VIDAS_INICIALES.
+ *
+ * @param {HTMLElement} campo - Campo que acaba de pasar a correcto.
+ * @returns {boolean} true si se ha recuperado un corazón.
+ * @example
+ * // #telefono quitó un corazón y ahora está bien
+ * recuperarVida(telefono); // true (y vidas sube en 1)
+ */
+function recuperarVida(campo) {
+    const costoVida = camposConVidaPerdida.delete(campo.id);
+
+    if (!costoVida || vidas >= VIDAS_INICIALES) {
+        return false;
+    }
+
+    vidas = vidas + 1;
+    pintarVidas();
+
+    return true;
 }
 
 /**
@@ -416,6 +473,7 @@ function ganarPuntos(campo) {
 function perderVida(campo) {
     const marcador = document.querySelector(".juego-marcador");
 
+    camposConVidaPerdida.add(campo.id);
     vidas = vidas - 1;
     pintarVidas();
     mostrarAviso(campo, false);
@@ -495,6 +553,7 @@ function volverAJugar(fondo, campo) {
 
     fondo.remove();
     vidas = VIDAS_INICIALES;
+    camposConVidaPerdida.clear();
     partidaTerminada = false;
     pintarVidas();
     destino.focus();
@@ -514,6 +573,7 @@ function reiniciarJuego() {
 
     vidas = VIDAS_INICIALES;
     puntos = 0;
+    camposConVidaPerdida.clear();
     partidaTerminada = false;
     pintarVidas();
     pintarPuntos();
@@ -524,11 +584,38 @@ function reiniciarJuego() {
 // ─────────────────────────────────────────────────────────────
 
 /**
+ * Indica si un campo está sin rellenar.
+ * - Un fieldset (radios o casillas): sin ninguna opción marcada.
+ * - Una casilla o un radio suelto: sin marcar.
+ * - Cualquier otro campo (texto, select…): sin texto, ignorando espacios.
+ *
+ * @param {HTMLElement} campo - Campo que se comprueba.
+ * @returns {boolean} true si el campo no tiene nada rellenado.
+ * @example
+ * // #telefono con value = ""
+ * estaSinRellenar(telefono); // true
+ * // #telefono con value = "6123"
+ * estaSinRellenar(telefono); // false
+ */
+function estaSinRellenar(campo) {
+    if (campo.matches("fieldset")) {
+        return campo.querySelector("input:checked") === null;
+    }
+
+    if (campo.matches('input[type="checkbox"], input[type="radio"]')) {
+        return !campo.checked;
+    }
+
+    return campo.value.trim() === "";
+}
+
+/**
  * Recibe los cambios de aria-invalid que ha visto el MutationObserver.
  * Solo cuenta los cambios de verdad: si un campo ya estaba en rojo y sigue
  * en rojo, no se pierde otra vida.
- * - pasa a "false" → ganarPuntos;
- * - pasa a "true"  → perderVida;
+ * - pasa a "false" → ganarPuntos (y, si venía de "true", devuelve el corazón);
+ * - pasa a "true"  → perderVida, salvo que el campo esté vacío (no se castiga
+ *                     no haber rellenado todavía un campo);
  * - se quita (Borrar, campo opcional vacío) → nada.
  *
  * @param {MutationRecord[]} cambios - Cambios observados.
@@ -548,8 +635,8 @@ function vigilarCampos(cambios) {
         }
 
         if (valorNuevo === "false") {
-            ganarPuntos(campo);
-        } else if (valorNuevo === "true") {
+            ganarPuntos(campo, recuperarVida(campo));
+        } else if (valorNuevo === "true" && !estaSinRellenar(campo)) {
             perderVida(campo);
         }
     }

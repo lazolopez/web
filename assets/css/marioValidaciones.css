@@ -125,6 +125,21 @@
     animation: juego-girar 0.4s steps(4) infinite;
 }
 
+/* Fila «¡+1 VIDA!» cuando se recupera un corazón: el corazón no gira */
+.juego-aviso-vida {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 2px dashed var(--juego-verde);
+}
+
+.juego-aviso.exito .juego-aviso-vida span {
+    color: var(--juego-verde);
+}
+
+.juego-aviso.exito .juego-aviso-vida svg {
+    animation: none;
+}
+
 .juego-aviso.fallo {
     border-color: var(--juego-rojo);
     /* más tiempo para leer el mensaje: igual que DURACION_AVISO_FALLO en el JS */
