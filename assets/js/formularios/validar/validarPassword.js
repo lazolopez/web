@@ -1,6 +1,6 @@
 /**
- * @file validarEmail.js
- * Regla de validación de un correo electrónico.
+ * @file validarPassword.js
+ * Regla de validación de una contraseña.
  *
  * Este archivo solo dice QUÉ es un valor correcto: tiene una sola función,
  * que devuelve el mensaje de error o "" si el valor es correcto.
@@ -12,24 +12,31 @@
  */
 
 import { leer, estaVacio, longitudCorrecta, calcularMinimo, calcularMaximo, crearMensajeLongitud, PATRON_MAYUSCULAS, PATRON_MINISCULAS, PATRON_NUMERO, PATRON_ESPECIAL } from "./utils.js";
-
 /**
- * Valida un correo electrónico.
+ * Valida una contraseña.
  *
  * Comprueba, en este orden:
- * 1. si está vacío: error si el campo es obligatorio; correcto si es opcional;
- * 2. que la longitud esté entre minlength y maxlength (sin maxlength, 255);
- * 3. que tenga la forma algo@algo.algo, sin espacios.
+ * 1. si está vacía: error si el campo es obligatorio; correcto si es opcional;
+ * 2. que la longitud esté entre minlength y maxlength (los límites los
+ *    calculan calcularMinimo y calcularMaximo a partir del campo);
+ * 3. que contenga al menos una letra mayúscula;
+ * 4. que contenga al menos una letra minúscula;
+ * 5. que contenga al menos un número;
+ * 6. que contenga al menos un carácter especial.
  *
- * Comprueba la forma, no que el correo exista.
+ * Se detiene en el primer error encontrado, por lo que solo devuelve un
+ * mensaje cada vez. Comprueba la composición de la contraseña, no su
+ * fortaleza real (por ejemplo, "Abcd1234!" se acepta aunque sea débil).
  *
  * @param {HTMLInputElement} campo - Campo del formulario.
  * @returns {string} El mensaje del primer error, o "" si el campo es correcto.
  * @example
- * // campo.value = "ana@correo.es"
- * validarEmail(campo); // ""
- * // campo.value = "ana@correo"
- * validarEmail(campo); // "debe tener la forma nombre@dominio.es"
+ * // campo.value = "Segura#2024"
+ * validarPassword(campo); // ""
+ * // campo.value = "segura#2024"
+ * validarPassword(campo); // "El campo debe tener al menos una mayuscula"
+ * // campo.value = "Segura2024"
+ * validarPassword(campo); // "El campo debe tener al menos un caracter especial"
  */
 export function validarPassword(campo) {
     const texto = leer(campo);
