@@ -52,11 +52,22 @@
             }
             .my-atropos .figura {
                 position: absolute;
-                left: 30%;
-                bottom: 10%;
-                width: 40%;
+                left: 0%;
+                bottom: 0%;
+                width: 100%;
             }
-
+            .my-atropos .figura2 {
+                position: absolute;
+                left: 0%;
+                bottom: 0%;
+                width: 100%;
+            }
+            .my-atropos .figura3 {
+                position: absolute;
+                left: 0%;
+                bottom: 0%;
+                width: 100%;
+            }
             .my-atropos .titulo {
                 position: absolute;
                 inset: 10% 0 auto;
@@ -109,14 +120,18 @@
                                 <!-- inner container (required) -->
                                 <div class="atropos-inner">
                                     <!-- put your custom content here -->
-                                    <img src="../../assets/img/dome-photopea 900px.webp" alt="fondo" alt="Lo que sea" class="fondo" data-atropos-offset="5" />
-                                    <img src="../../assets/svg/dangtalogo.svg" alt="" class="figura" />
+                                    <img src="../../assets/img/city/night-city-1-sky.png" alt="fondo" alt="Lo que sea" class="fondo" data-atropos-offset="0" />
+                                    <img src="../../assets/img/city/night-city-2-far.png" alt="" class="figura" data-atropos-offset="5" />
+                                    <img src="../../assets/img/city/night-city-3-middle.png" alt="" class="figura2" data-atropos-offset="10" />
+                                    <img src="../../assets/img/city/night-city-4-near.png" alt="" class="figura3" data-atropos-offset="15" />
+
                                     <p class="titulo" data-atropos-offset="10">Welcome to Vice City</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </article>
+                <div class="distorsion" style="width: 400px; height: 250px"></div>
 
                 <article class="galeria-flex">
                     <h3>Galería de imágenes</h3>
@@ -186,5 +201,17 @@
         </main>
         <footer id="footer"></footer>
         <script type="module" src="../../assets/js/includes.html.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
+        <script>
+            new hoverEffect({
+                parent: document.querySelector(".distorsion"),
+                intensity: 0.3,
+                image1: "../../assets/img/chicago-photopea 600px.webp",
+                image2: "../../assets/img/banner-photopea 600px.webp",
+                displacementImage: "../../assets/img/banner-photopea 600px.webp",
+            });
+        </script>
     </body>
 </html>
