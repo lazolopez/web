@@ -39,6 +39,8 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
         <link rel="stylesheet" href="../../assets/css/efectos/artropos.css" />
         <link rel="stylesheet" href="../../assets/css/efectos/tympanus.css" />
+        <link rel="stylesheet" href="../../assets/css/efectos/galeria-filtro.css" />
+        <link rel="stylesheet" href="../../assets/css/efectos/gsapGlobal.css" />
 
         <script type="module" src="../../assets/js/efectos/import-atropos.js"></script>
 
@@ -131,61 +133,68 @@
                 <article class="galeria-flex">
                     <h3>Galería de imágenes</h3>
                     <p>Parrilla de imágenes con Flexbox</p>
+
+                    <div class="galeria-filtros" role="group" aria-label="Filtrar fotos por categoría">
+                        <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+                        <button type="button" data-filtro="ciudad" aria-pressed="false">Ciudad</button>
+                        <button type="button" data-filtro="naturaleza" aria-pressed="false">Naturaleza</button>
+                    </div>
+
                     <ul class="galeria">
-                        <li>
+                        <li data-categoria="ciudad">
                             <figure class="img-before diapositiva-1">
                                 <figcaption>Foto 1</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="ciudad">
                             <figure class="img-before diapositiva-2">
                                 <figcaption>Foto 2</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-3">
                                 <figcaption>Foto 3</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-4">
                                 <figcaption>Foto 4</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-5">
                                 <figcaption>Foto 5</figcaption>
                             </figure>
                         </li>
-                        <li>
+                        <li data-categoria="ciudad">
                             <figure class="img-before diapositiva-1">
                                 <figcaption>Foto 1</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="ciudad">
                             <figure class="img-before diapositiva-2">
                                 <figcaption>Foto 2</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-3">
                                 <figcaption>Foto 3</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-4">
                                 <figcaption>Foto 4</figcaption>
                             </figure>
                         </li>
 
-                        <li>
+                        <li data-categoria="naturaleza">
                             <figure class="img-before diapositiva-5">
                                 <figcaption>Foto 5</figcaption>
                             </figure>
@@ -198,9 +207,14 @@
         <script type="module" src="../../assets/js/includes.html.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
         <script type="module" src="../../assets/js/efectos/artropos.js"></script>
         <script type="module" src="../../assets/js/efectos/hoverEffect.js"></script>
         <script type="module" src="../../assets/js/efectos/tympanus.js"></script>
+        <script type="module" src="../../assets/js/efectos/gsapGalerias.js"></script>
+        <script type="module" src="../../assets/js/efectos/gsapGlobal.js"></script>
     </body>
 </html>

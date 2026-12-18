@@ -133,6 +133,7 @@ ul.galeria {
 @media (min-width: 1024px) {
     article.galeria-flex {
         background-color: blue;
+        margin-bottom: 25vh;
     }
 
     ul.galeria {

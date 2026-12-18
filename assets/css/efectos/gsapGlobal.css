@@ -1,0 +1,38 @@
+/* Barra de progreso de lectura */
+.gsap-progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 4px;
+    z-index: 2000;
+    background: var(--color-acento, #ffd400);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* Botón volver arriba */
+.gsap-subir {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1500;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.6);
+    color: #fff;
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.gsap-subir:hover {
+    background: rgb(0 0 0 / 0.85);
+}
+
+.gsap-subir:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
