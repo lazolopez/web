@@ -1,0 +1,23 @@
+#dl-logo-footer {
+    width: 219px;
+    height: 59px;
+    cursor: pointer;
+}
+
+/* Dibujando: trazo blanco visible, relleno oculto */
+#dl-logo-footer svg path {
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-opacity: 1;
+    fill-opacity: 0;
+}
+
+/* Al terminar: aparece el relleno y el trazo se vuelve transparente */
+#dl-logo-footer.terminado svg path {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+    transition:
+        fill-opacity 0.8s,
+        stroke-opacity 0.8s;
+}

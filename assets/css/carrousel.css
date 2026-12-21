@@ -31,6 +31,12 @@
     --carrousel-5--medium: url("https://pixfill.dev/480x320/808080/ffffff");
     --carrousel-5--thumb: url("https://pixfill.dev/300x200/808080/ffffff");
 
+    --portada-contacto-thumb: url("../img/img.jpg/chicago-5347435_1280-thumb.webp");
+    --portada-contacto-medium: url("../img/img.jpg/chicago-5347435_1280-medium.webp");
+    --portada-contacto-medium-large: url("../img/img.jpg/chicago-5347435_1280-medium-large.webp");
+    --portada-contacto-large: url("../img/img.jpg/chicago-5347435_1280-large.webp");
+    --portada-contacto-origin: url("../img/img.jpg/chicago-5347435_1280-origin.webp");
+
     --ratio-galeria: 3/2;
     --h-carrousel: 50vh;
 }
