@@ -38,10 +38,10 @@
 @charset "UTF-8";
 
 :root {
-    --capa-atropos-0: url("../../img/city/night-city-1-sky.png");
-    --capa-atropos-1: url("../../img/city/night-city-2-far.png");
-    --capa-atropos-2: url("../../img/city/night-city-3-middle.png");
-    --capa-atropos-3: url("../../img/city/night-city-4-near.png");
+    --capa-atropos-0: url("../../img/city/night-city-1-sky.webp");
+    --capa-atropos-1: url("../../img/city/night-city-2-far.webp");
+    --capa-atropos-2: url("../../img/city/night-city-3-middle.webp");
+    --capa-atropos-3: url("../../img/city/night-city-4-near.webp");
 }
 
 /*
